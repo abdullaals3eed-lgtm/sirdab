@@ -1012,10 +1012,21 @@ function updateSessionUI(data) {
       `;
     } else {
       const user = allUsers.find(u => u.uid === assignment);
-      const name = user ? user.name : (assignment === currentUser?.uid ? (currentUser.displayName || 'أنت') : 'عضو');
+      const name = user ? user.name : 'عضو';
+      const isMe = assignment === currentUser?.uid;
+      const withdrawBtn = isMe
+        ? `<button class="btn btn-sm btn-danger w-full" style="margin-top:8px" onclick="withdrawVolunteer('${act.key}')">↩ سحب تطوعي</button>`
+        : '';
+      const adminClearBtn = (isAdmin && !isMe)
+        ? `<button class="btn btn-sm btn-danger w-full" style="margin-top:8px" onclick="adminClearActivity('${act.key}')">✕ إلغاء التعيين</button>`
+        : isAdmin
+        ? `<button class="btn btn-sm btn-danger w-full" style="margin-top:8px" onclick="adminClearActivity('${act.key}')">✕ إلغاء التعيين</button>`
+        : '';
       content = `
         <div class="activity-type">${act.icon} ${act.label}</div>
-        <div class="activity-assignee">👤 ${name}</div>
+        <div class="activity-assignee">👤 ${name}${isMe ? ' (أنت)' : ''}</div>
+        ${withdrawBtn}
+        ${adminClearBtn}
       `;
     }
     card.innerHTML = content;
@@ -1044,6 +1055,20 @@ window.volunteerForActivity = async (activity) => {
   showToast(`تم تسجيل تطوعك في ${getActivityArabic(activity)} 🎉`, 'success');
 };
 
+window.withdrawVolunteer = async (activity) => {
+  if (!currentUser) return;
+  if (!confirm('هل تريد سحب تطوعك؟')) return;
+  await setDoc(doc(db, 'config', 'session'), { [activity]: 'open' }, { merge: true });
+  showToast(`تم سحب تطوعك من ${getActivityArabic(activity)}`, 'info');
+};
+
+window.adminClearActivity = async (activity) => {
+  if (!isAdmin) return;
+  if (!confirm('إلغاء تعيين هذا النشاط وإعادته مفتوحاً؟')) return;
+  await setDoc(doc(db, 'config', 'session'), { [activity]: 'open' }, { merge: true });
+  showToast(`تم إلغاء تعيين ${getActivityArabic(activity)}`, 'info');
+};
+
 function getActivityArabic(key) {
   return { quran: 'القرآن', sira: 'السيرة', musabaqa: 'المسابقة' }[key] || key;
 }
@@ -1069,9 +1094,12 @@ function updatePollUI(data) {
     const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
     const div = document.createElement('div');
     div.className = 'poll-option' + (myVote === opt ? ' selected' : '');
+    const adminDeleteBtn = isAdmin
+      ? `<button onclick="event.stopPropagation();deletePollOption('${opt}')" style="background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);color:var(--danger);border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;font-family:Tajawal,sans-serif">✕</button>`
+      : '';
     div.innerHTML = `
       <div class="poll-option-top">
-        <span class="poll-option-name">${opt}</span>
+        <span class="poll-option-name">${opt} ${adminDeleteBtn}</span>
         <span class="poll-option-pct">${pct}%</span>
       </div>
       <div class="poll-bar-bg"><div class="poll-bar" style="width:${pct}%"></div></div>
@@ -1079,6 +1107,18 @@ function updatePollUI(data) {
     `;
     if (!myVote) {
       div.onclick = () => castVote(opt, data);
+    } else if (myVote && myVote !== opt) {
+      div.onclick = () => changeVote(myVote, opt, data);
+      div.style.cursor = 'pointer';
+      div.title = 'انقر لتغيير صوتك';
+    } else if (myVote === opt) {
+      // own vote - can retract
+      const retractBtn = document.createElement('button');
+      retractBtn.className = 'btn btn-sm btn-danger';
+      retractBtn.style.cssText = 'margin-top:8px;width:100%;position:relative;z-index:1';
+      retractBtn.textContent = '↩ سحب صوتي';
+      retractBtn.onclick = (e) => { e.stopPropagation(); retractVote(opt, data); };
+      div.appendChild(retractBtn);
     }
     container.appendChild(div);
   });
@@ -1103,15 +1143,60 @@ window.resetPoll = async () => {
   showToast('تم إعادة تعيين التصويت', 'info');
 };
 
+window.deletePollOption = async (optName) => {
+  if (!isAdmin) return;
+  if (!confirm(`حذف خيار "${optName}"؟`)) return;
+  const ref = doc(db, 'config', 'poll');
+  const snap = await getDoc(ref);
+  const data = snap.data() || {};
+  const options = (data.options || []).filter(o => o !== optName);
+  const votes = { ...data.votes || {} };
+  const userVotes = { ...data.userVotes || {} };
+  // Remove votes for deleted option
+  delete votes[optName];
+  // Remove userVotes that voted for this option
+  Object.keys(userVotes).forEach(uid => {
+    if (userVotes[uid] === optName) delete userVotes[uid];
+  });
+  await setDoc(ref, { options, votes, userVotes }, { merge: true });
+  showToast(`تم حذف خيار "${optName}" ✅`, 'info');
+};
+
 async function castVote(option, currentData) {
   if (!currentUser || userVotedPoll) return;
   const ref = doc(db, 'config', 'poll');
-  const votes = currentData.votes || {};
-  const userVotes = currentData.userVotes || {};
+  const votes = { ...currentData.votes || {} };
+  const userVotes = { ...currentData.userVotes || {} };
   votes[option] = (votes[option] || 0) + 1;
   userVotes[currentUser.uid] = option;
   await setDoc(ref, { votes, userVotes }, { merge: true });
   showToast('تم تسجيل صوتك ✅', 'success');
+}
+
+async function changeVote(oldOption, newOption, currentData) {
+  if (!currentUser) return;
+  const ref = doc(db, 'config', 'poll');
+  const votes = { ...currentData.votes || {} };
+  const userVotes = { ...currentData.userVotes || {} };
+  // remove old vote
+  if (votes[oldOption] > 0) votes[oldOption] -= 1;
+  // add new vote
+  votes[newOption] = (votes[newOption] || 0) + 1;
+  userVotes[currentUser.uid] = newOption;
+  await setDoc(ref, { votes, userVotes }, { merge: true });
+  showToast(`تم تغيير صوتك إلى: ${newOption} ✅`, 'success');
+}
+
+async function retractVote(option, currentData) {
+  if (!currentUser) return;
+  if (!confirm('هل تريد سحب صوتك؟')) return;
+  const ref = doc(db, 'config', 'poll');
+  const votes = { ...currentData.votes || {} };
+  const userVotes = { ...currentData.userVotes || {} };
+  if (votes[option] > 0) votes[option] -= 1;
+  delete userVotes[currentUser.uid];
+  await setDoc(ref, { votes, userVotes }, { merge: true });
+  showToast('تم سحب صوتك ↩', 'info');
 }
 
 // ─── Proposals ───
@@ -1152,7 +1237,7 @@ function renderPublicProposals(items) {
       <div class="p-author">🧑 ${item.authorName}</div>
       <div class="proposal-vote">
         <button class="vote-btn ${voted ? 'voted' : ''}" onclick="voteProposal('${item.id}', ${voted})">
-          ${voted ? '✓ صوّتت' : '👍 أؤيد'}
+          ${voted ? '↩ سحب تأييدي' : '👍 أؤيد'}
         </button>
         <span class="vote-count">${item.votes ? item.votes.length : 0} تأييد</span>
       </div>
@@ -1199,10 +1284,15 @@ window.reviewProposal = async (id, action) => {
 };
 
 window.voteProposal = async (id, alreadyVoted) => {
-  if (!currentUser || alreadyVoted) return;
+  if (!currentUser) return;
   const ref = doc(db, 'proposals', id);
-  await updateDoc(ref, { votes: arrayUnion(currentUser.uid) });
-  showToast('تم تسجيل تأييدك 👍', 'success');
+  if (alreadyVoted) {
+    await updateDoc(ref, { votes: arrayRemove(currentUser.uid) });
+    showToast('تم سحب تأييدك ↩', 'info');
+  } else {
+    await updateDoc(ref, { votes: arrayUnion(currentUser.uid) });
+    showToast('تم تسجيل تأييدك 👍', 'success');
+  }
 };
 
 // ─── Toast ───
