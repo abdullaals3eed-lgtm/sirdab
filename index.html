@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أفلا يتدبرون — شباب السرداب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --bg2: #111827;
+  --bg3: #1a2235;
+  --card: #141d2e;
+  --card2: #1e2a3d;
+  --border: #2a3a55;
+  --gold: #f4c14f;
+  --gold2: #e8a820;
+  --teal: #2dd4bf;
+  --teal2: #14b8a6;
+  --blue: #60a5fa;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --danger: #f87171;
+  --success: #4ade80;
+  --radius: 14px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background decoration */
+body::before {
+  content: '';
+  position: fixed;
+  top: -40%;
+  right: -20%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(45,212,191,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -30%;
+  left: -15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(244,193,79,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── AUTH SCREEN ─── */
+#auth-screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+  z-index: 1000;
+  padding: 20px;
+}
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow), 0 0 60px rgba(45,212,191,0.08);
+  animation: slideUp 0.5s ease;
+}
+.auth-logo {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.auth-logo .arabic-title {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1.4;
+  text-shadow: 0 0 30px rgba(244,193,79,0.3);
+}
+.auth-logo .sub {
+  font-size: 0.95rem;
+  color: var(--teal);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+.auth-tabs {
+  display: flex;
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.auth-tab.active {
+  background: var(--card2);
+  color: var(--teal);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text2);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.form-group input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.1);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: #0b0f1a;
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(45,212,191,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45,212,191,0.4); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #0b0f1a;
+  font-weight: 700;
+}
+.btn-danger { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+.btn-success { background: rgba(74,222,128,0.15); color: var(--success); border: 1px solid rgba(74,222,128,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--border);
+}
+.btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+#auth-error { color: var(--danger); font-size: 0.85rem; text-align: center; margin-top: 10px; min-height: 20px; }
+
+/* ─── MAIN APP ─── */
+#app { display: none; min-height: 100vh; position: relative; z-index: 1; }
+
+/* Header */
+.app-header {
+  background: rgba(20, 29, 46, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-logo .name { font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--gold); }
+.header-logo .sub { font-size: 0.72rem; color: var(--teal); }
+.header-user { display: flex; align-items: center; gap: 10px; }
+.user-badge {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.user-avatar {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: var(--bg);
+}
+.admin-badge {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+/* Main content */
+.main-content { max-width: 900px; margin: 0 auto; padding: 24px 16px 100px; }
+
+/* Section cards */
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: fadeIn 0.4s ease;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.icon-gold { background: rgba(244,193,79,0.15); }
+.icon-teal { background: rgba(45,212,191,0.15); }
+.icon-blue { background: rgba(96,165,250,0.15); }
+.section-label { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.section-sub { font-size: 0.78rem; color: var(--text3); margin-top: 2px; }
+
+/* Session grid */
+.session-date-bar {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.date-dot { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+.date-text { font-size: 0.95rem; font-weight: 600; color: var(--gold); }
+.date-sub { font-size: 0.78rem; color: var(--text3); }
+
+.activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.activity-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.activity-card:hover { border-color: var(--teal); }
+.activity-type {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.activity-assignee {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 8px;
+  background: rgba(45,212,191,0.08);
+  border-radius: 8px;
+}
+.activity-open {
+  color: var(--text3);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+/* Admin panel */
+.admin-panel {
+  background: linear-gradient(135deg, rgba(244,193,79,0.06), rgba(45,212,191,0.04));
+  border: 1px solid rgba(244,193,79,0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.admin-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.admin-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.admin-row label { font-size: 0.85rem; color: var(--text2); min-width: 60px; }
+.admin-row select, .admin-row input[type="date"], .admin-row input[type="text"] {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  flex: 1;
+  min-width: 120px;
+}
+.admin-row select:focus, .admin-row input:focus {
+  border-color: var(--teal);
+}
+
+/* Poll */
+.poll-options { display: flex; flex-direction: column; gap: 12px; }
+.poll-option {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.poll-option::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(45,212,191,0.12) 0%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+  border-radius: inherit;
+}
+.poll-option.voted::before { transform: scaleX(1); }
+.poll-option:hover { border-color: var(--teal); }
+.poll-option.selected { border-color: var(--teal); background: rgba(45,212,191,0.05); }
+.poll-option-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; position: relative; z-index: 1; }
+.poll-option-name { font-weight: 600; font-size: 0.95rem; }
+.poll-option-pct { font-size: 0.85rem; color: var(--teal); font-weight: 700; }
+.poll-bar-bg { background: var(--bg); border-radius: 4px; height: 6px; overflow: hidden; position: relative; z-index: 1; }
+.poll-bar { height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue)); border-radius: 4px; transition: width 0.6s ease; }
+.poll-votes { font-size: 0.75rem; color: var(--text3); margin-top: 4px; position: relative; z-index: 1; }
+
+/* Activities proposals */
+.proposal-form { display: flex; flex-direction: column; gap: 12px; }
+.proposal-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.proposal-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.proposal-item .p-title { font-weight: 700; margin-bottom: 4px; }
+.proposal-item .p-desc { font-size: 0.85rem; color: var(--text2); margin-bottom: 10px; }
+.proposal-item .p-author { font-size: 0.75rem; color: var(--text3); }
+.proposal-actions { display: flex; gap: 8px; margin-top: 10px; }
+.proposal-vote { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.vote-btn {
+  background: rgba(45,212,191,0.1);
+  border: 1px solid rgba(45,212,191,0.3);
+  color: var(--teal);
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.vote-btn:hover, .vote-btn.voted { background: rgba(45,212,191,0.2); }
+.vote-count { font-size: 0.85rem; color: var(--text2); }
+
+/* Admin proposals */
+.admin-proposal-item {
+  background: var(--bg2);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(17,24,39,0.98);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  color: var(--text3);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  background: transparent;
+  font-family: 'Tajawal', sans-serif;
+  gap: 4px;
+}
+.nav-item.active { color: var(--teal); }
+.nav-item .nav-icon { font-size: 1.3rem; transition: transform 0.2s; }
+.nav-item.active .nav-icon { transform: scale(1.15); }
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: 90%;
+  max-width: 380px;
+}
+.toast {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  box-shadow: var(--shadow);
+  animation: slideDown 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast.success { border-color: rgba(74,222,128,0.4); }
+.toast.info { border-color: rgba(45,212,191,0.4); }
+.toast.error { border-color: rgba(248,113,113,0.4); }
+
+/* Divider */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.tag-teal { background: rgba(45,212,191,0.15); color: var(--teal); }
+.tag-gold { background: rgba(244,193,79,0.15); color: var(--gold); }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text3);
+}
+.empty-state .emoji { font-size: 2.5rem; margin-bottom: 10px; }
+.empty-state p { font-size: 0.9rem; }
+
+/* Animations */
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.loading { animation: pulse 1.5s infinite; }
+
+/* Grid utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.w-full { width: 100%; }
+.text-center { text-align: center; }
+.text-sm { font-size: 0.85rem; }
+.text-muted { color: var(--text3); }
+.font-bold { font-weight: 700; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 24px; }
+  .activities-grid { grid-template-columns: 1fr; }
+  .admin-row { flex-direction: column; align-items: flex-start; }
+}
+
+.separator-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--text3);
+  font-size: 0.78rem;
+}
+.separator-line::before, .separator-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s;
+}
+textarea:focus { border-color: var(--teal); }
+
+.poll-add-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.poll-add-row input { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- Auth Screen -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="arabic-title">أفلا يتدبرون</div>
+      <div class="sub">✦ شباب السرداب ✦</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+      <button class="auth-tab" onclick="switchAuthTab('register')">إنشاء حساب</button>
+    </div>
+    <!-- Login Form -->
+    <div id="login-form">
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="login-email" placeholder="email@example.com" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="login-password" placeholder="••••••••" dir="ltr">
+      </div>
+      <button class="btn btn-primary mt-3" onclick="handleLogin()">دخول</button>
+    </div>
+    <!-- Register Form -->
+    <div id="register-form" style="display:none">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="reg-name" placeholder="اسمك الكريم">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="reg-email" placeholder="email@example.com" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="reg-password" placeholder="••••••••" dir="ltr">
+      </div>
+      <button class="btn btn-primary mt-3" onclick="handleRegister()">إنشاء الحساب</button>
+    </div>
+    <div id="auth-error"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Main App -->
+<div id="app">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="name">أفلا يتدبرون</div>
+      <div class="sub">شباب السرداب</div>
+    </div>
+    <div class="header-user">
+      <div class="user-badge">
+        <div class="user-avatar" id="header-avatar">؟</div>
+        <span id="header-name">...</span>
+        <span class="admin-badge" id="header-admin-badge" style="display:none">مدير</span>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">خروج</button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="main-content">
+
+    <!-- HOME VIEW -->
+    <div class="view active" id="view-home">
+      <!-- Admin Panel -->
+      <div class="admin-panel" id="admin-panel" style="display:none">
+        <div class="admin-panel-title">
+          ⚙️ لوحة تحكم المدير — <span style="color:var(--text2); font-size:0.85rem">جعفر عبدعلي</span>
+        </div>
+
+        <!-- Session Date -->
+        <div style="margin-bottom:18px">
+          <div style="font-size:0.85rem; color:var(--text2); margin-bottom:8px; font-weight:600;">📅 تاريخ الجلسة القادمة</div>
+          <div class="admin-row">
+            <label>التاريخ</label>
+            <input type="date" id="admin-session-date">
+            <button class="btn btn-sm btn-gold" onclick="saveSessionDate()">حفظ</button>
+          </div>
+        </div>
+
+        <!-- Activity Assignments -->
+        <div style="font-size:0.85rem; color:var(--text2); margin-bottom:10px; font-weight:600;">📋 تعيين الأنشطة</div>
+        <div class="admin-row">
+          <label>القرآن</label>
+          <select id="assign-quran"></select>
+          <button class="btn btn-sm btn-outline" onclick="saveAssignment('quran')">تعيين</button>
+        </div>
+        <div class="admin-row">
+          <label>السيرة</label>
+          <select id="assign-sira"></select>
+          <button class="btn btn-sm btn-outline" onclick="saveAssignment('sira')">تعيين</button>
+        </div>
+        <div class="admin-row">
+          <label>المسابقة</label>
+          <select id="assign-musabaqa"></select>
+          <button class="btn btn-sm btn-outline" onclick="saveAssignment('musabaqa')">تعيين</button>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Poll Management -->
+        <div style="font-size:0.85rem; color:var(--text2); margin-bottom:10px; font-weight:600;">🍵 إدارة تصويت الضيافة</div>
+        <div class="poll-add-row">
+          <input type="text" id="new-poll-option" placeholder="أضف خياراً (مثل: هريس، شاي)">
+          <button class="btn btn-sm btn-gold" onclick="addPollOption()">إضافة</button>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="resetPoll()">إعادة تعيين التصويت</button>
+      </div>
+
+      <!-- Session Card -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-gold">🌙</div>
+            <div>
+              <div class="section-label">ليلة الاثنين</div>
+              <div class="section-sub">كل يوم أحد ليلة الاثنين</div>
+            </div>
+          </div>
+        </div>
+        <div class="session-date-bar" id="session-date-bar">
+          <div class="date-dot"></div>
+          <div>
+            <div class="date-text" id="session-date-display">جارٍ التحميل...</div>
+            <div class="date-sub">الجلسة القادمة</div>
+          </div>
+        </div>
+        <div class="activities-grid" id="activities-grid">
+          <div class="activity-card loading"><div class="activity-type">القرآن</div><div class="text-muted text-sm text-center">...</div></div>
+          <div class="activity-card loading"><div class="activity-type">السيرة</div><div class="text-muted text-sm text-center">...</div></div>
+          <div class="activity-card loading"><div class="activity-type">المسابقة</div><div class="text-muted text-sm text-center">...</div></div>
+        </div>
+      </div>
+
+      <!-- Poll Card -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-teal">☕</div>
+            <div>
+              <div class="section-label">قدوع الليلة</div>
+              <div class="section-sub">صوّت على ضيافة الجلسة</div>
+            </div>
+          </div>
+          <div id="poll-user-voted-tag" style="display:none">
+            <span class="tag tag-teal">✓ صوّتت</span>
+          </div>
+        </div>
+        <div class="poll-options" id="poll-options">
+          <div class="empty-state">
+            <div class="emoji">☕</div>
+            <p>لم يُضف المدير خيارات بعد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITIES VIEW -->
+    <div class="view" id="view-activities">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-blue">💡</div>
+            <div>
+              <div class="section-label">الفعاليات المقترحة</div>
+              <div class="section-sub">اقتراحات الأعضاء المقبولة</div>
+            </div>
+          </div>
+        </div>
+        <div class="proposal-list" id="public-proposals">
+          <div class="empty-state"><div class="emoji">🗂️</div><p>لا توجد فعاليات مقترحة بعد</p></div>
+        </div>
+      </div>
+
+      <!-- Propose Form -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-gold">✏️</div>
+            <div>
+              <div class="section-label">اقتراح فعالية جديدة</div>
+              <div class="section-sub">شاركنا فكرتك</div>
+            </div>
+          </div>
+        </div>
+        <div class="proposal-form">
+          <div class="form-group">
+            <label>عنوان الفعالية</label>
+            <input type="text" id="prop-title" placeholder="اكتب عنوان الفعالية">
+          </div>
+          <div class="form-group">
+            <label>الوصف والتفاصيل</label>
+            <textarea id="prop-desc" placeholder="صف فكرتك بالتفصيل..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitProposal()">إرسال الاقتراح</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div class="view" id="view-admin">
+      <div class="section-card" id="admin-proposals-section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon icon-gold">📬</div>
+            <div>
+              <div class="section-label">الاقتراحات الواردة</div>
+              <div class="section-sub">مراجعة اقتراحات الأعضاء</div>
+            </div>
+          </div>
+        </div>
+        <div id="pending-proposals">
+          <div class="empty-state"><div class="emoji">📭</div><p>لا توجد اقتراحات معلّقة</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-content -->
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchView('home', this)">
+      <span class="nav-icon">🏠</span>الرئيسية
+    </button>
+    <button class="nav-item" onclick="switchView('activities', this)">
+      <span class="nav-icon">💡</span>الفعاليات
+    </button>
+    <button class="nav-item" id="nav-admin" style="display:none" onclick="switchView('admin', this)">
+      <span class="nav-icon">⚙️</span>المدير
+    </button>
+  </nav>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, deleteDoc, updateDoc, collection, onSnapshot, arrayUnion, arrayRemove, increment, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA1emmChyN5bZWOhSrfdvhVlLBRY6SRpew",
+  authDomain: "sirdab-40001.firebaseapp.com",
+  projectId: "sirdab-40001",
+  storageBucket: "sirdab-40001.firebasestorage.app",
+  messagingSenderId: "532672984442",
+  appId: "1:532672984442:web:9ba60f3b3d25ddc78912c3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_EMAIL = "jefo1997@sardab.com";
+let currentUser = null;
+let isAdmin = false;
+let allUsers = [];
+let userVotedPoll = false;
+let sessionUnsub = null;
+let pollUnsub = null;
+let proposalsUnsub = null;
+let pendingUnsub = null;
+
+// ─── Expose globals ───
+window.switchAuthTab = (tab) => {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-tab')[tab === 'login' ? 0 : 1].classList.add('active');
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('auth-error').textContent = '';
+};
+
+window.handleLogin = async () => {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('auth-error');
+  errEl.textContent = '';
+  if (!email || !password) { errEl.textContent = 'يرجى ملء جميع الحقول'; return; }
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch(e) {
+    errEl.textContent = 'بيانات الدخول غير صحيحة. حاول مجدداً.';
+  }
+};
+
+window.handleRegister = async () => {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const errEl = document.getElementById('auth-error');
+  errEl.textContent = '';
+  if (!name || !email || !password) { errEl.textContent = 'يرجى ملء جميع الحقول'; return; }
+  if (email === ADMIN_EMAIL) { errEl.textContent = 'هذا البريد محجوز.'; return; }
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(cred.user, { displayName: name });
+    await setDoc(doc(db, 'users', cred.user.uid), { name, email, uid: cred.user.uid, createdAt: serverTimestamp() });
+    showToast('مرحباً ' + name + '! تم إنشاء حسابك بنجاح 🎉', 'success');
+  } catch(e) {
+    errEl.textContent = e.code === 'auth/email-already-in-use' ? 'البريد مستخدم مسبقاً.' : 'حدث خطأ. حاول مجدداً.';
+  }
+};
+
+window.handleLogout = async () => {
+  await signOut(auth);
+};
+
+window.switchView = (name, el) => {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  el.classList.add('active');
+};
+
+// ─── Auth State ───
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    isAdmin = user.email === ADMIN_EMAIL;
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    const initials = (user.displayName || user.email)[0].toUpperCase();
+    document.getElementById('header-avatar').textContent = initials;
+    document.getElementById('header-name').textContent = user.displayName || user.email;
+    if (isAdmin) {
+      document.getElementById('header-admin-badge').style.display = '';
+      document.getElementById('admin-panel').style.display = 'block';
+      document.getElementById('nav-admin').style.display = '';
+    }
+    await loadUsers();
+    setupListeners();
+  } else {
+    currentUser = null;
+    isAdmin = false;
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'none';
+    document.getElementById('nav-admin').style.display = 'none';
+    if (sessionUnsub) sessionUnsub();
+    if (pollUnsub) pollUnsub();
+    if (proposalsUnsub) proposalsUnsub();
+    if (pendingUnsub) pendingUnsub();
+  }
+});
+
+// ─── Load Users ───
+async function loadUsers() {
+  const snap = await getDocs(collection(db, 'users'));
+  allUsers = [];
+  snap.forEach(d => allUsers.push(d.data()));
+  populateAssignDropdowns();
+}
+
+function populateAssignDropdowns() {
+  const selects = ['assign-quran', 'assign-sira', 'assign-musabaqa'];
+  selects.forEach(id => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = '<option value="open">مفتوح</option>';
+    allUsers.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u.uid;
+      opt.textContent = u.name;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+// ─── Session Listeners ───
+function setupListeners() {
+  // Session
+  sessionUnsub = onSnapshot(doc(db, 'config', 'session'), snap => {
+    const data = snap.data() || {};
+    updateSessionUI(data);
+  });
+  // Poll
+  pollUnsub = onSnapshot(doc(db, 'config', 'poll'), snap => {
+    const data = snap.data() || { options: [] };
+    updatePollUI(data);
+  });
+  // Public proposals
+  proposalsUnsub = onSnapshot(collection(db, 'proposals'), snap => {
+    const pub = [], pend = [];
+    snap.forEach(d => {
+      const item = { id: d.id, ...d.data() };
+      if (item.status === 'accepted') pub.push(item);
+      else if (item.status === 'pending') pend.push(item);
+    });
+    renderPublicProposals(pub);
+    if (isAdmin) renderPendingProposals(pend);
+  });
+}
+
+// ─── Session ───
+function updateSessionUI(data) {
+  // Date
+  const dateEl = document.getElementById('session-date-display');
+  if (data.date) {
+    const d = new Date(data.date + 'T00:00:00');
+    dateEl.textContent = d.toLocaleDateString('ar-BH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  } else {
+    dateEl.textContent = 'لم يُحدد التاريخ بعد';
+  }
+  // Activities
+  const activities = [
+    { key: 'quran', label: 'القرآن', icon: '📖' },
+    { key: 'sira', label: 'السيرة', icon: '🕌' },
+    { key: 'musabaqa', label: 'المسابقة', icon: '🏆' }
+  ];
+  const grid = document.getElementById('activities-grid');
+  grid.innerHTML = '';
+  activities.forEach(act => {
+    const assignment = data[act.key];
+    const card = document.createElement('div');
+    card.className = 'activity-card';
+    let content = '';
+    if (!assignment || assignment === 'open') {
+      content = `
+        <div class="activity-type">${act.icon} ${act.label}</div>
+        <div class="activity-open">مفتوح — شاغر</div>
+        <button class="btn btn-sm btn-gold w-full" onclick="volunteerForActivity('${act.key}')">تطوع ✋</button>
+      `;
+    } else {
+      const user = allUsers.find(u => u.uid === assignment);
+      const name = user ? user.name : (assignment === currentUser?.uid ? (currentUser.displayName || 'أنت') : 'عضو');
+      content = `
+        <div class="activity-type">${act.icon} ${act.label}</div>
+        <div class="activity-assignee">👤 ${name}</div>
+      `;
+    }
+    card.innerHTML = content;
+    grid.appendChild(card);
+  });
+}
+
+window.saveSessionDate = async () => {
+  const date = document.getElementById('admin-session-date').value;
+  if (!date) { showToast('يرجى اختيار تاريخ', 'error'); return; }
+  await setDoc(doc(db, 'config', 'session'), { date }, { merge: true });
+  showToast('تم حفظ تاريخ الجلسة ✅', 'success');
+};
+
+window.saveAssignment = async (activity) => {
+  const val = document.getElementById('assign-' + activity).value;
+  await setDoc(doc(db, 'config', 'session'), { [activity]: val }, { merge: true });
+  const user = allUsers.find(u => u.uid === val);
+  const name = user ? user.name : 'مفتوح';
+  showToast(`تم تعيين ${getActivityArabic(activity)}: ${name}`, 'info');
+};
+
+window.volunteerForActivity = async (activity) => {
+  if (!currentUser) return;
+  await setDoc(doc(db, 'config', 'session'), { [activity]: currentUser.uid }, { merge: true });
+  showToast(`تم تسجيل تطوعك في ${getActivityArabic(activity)} 🎉`, 'success');
+};
+
+function getActivityArabic(key) {
+  return { quran: 'القرآن', sira: 'السيرة', musabaqa: 'المسابقة' }[key] || key;
+}
+
+// ─── Poll ───
+function updatePollUI(data) {
+  const container = document.getElementById('poll-options');
+  const options = data.options || [];
+  const votes = data.votes || {};
+  const votersList = data.voters || [];
+  const myVote = data.userVotes && currentUser ? data.userVotes[currentUser.uid] : null;
+  userVotedPoll = !!myVote;
+  document.getElementById('poll-user-voted-tag').style.display = userVotedPoll ? '' : 'none';
+
+  if (options.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="emoji">☕</div><p>لم يُضف المدير خيارات بعد</p></div>';
+    return;
+  }
+  const totalVotes = Object.values(votes).reduce((a, b) => a + b, 0);
+  container.innerHTML = '';
+  options.forEach(opt => {
+    const count = votes[opt] || 0;
+    const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+    const div = document.createElement('div');
+    div.className = 'poll-option' + (myVote === opt ? ' selected' : '');
+    div.innerHTML = `
+      <div class="poll-option-top">
+        <span class="poll-option-name">${opt}</span>
+        <span class="poll-option-pct">${pct}%</span>
+      </div>
+      <div class="poll-bar-bg"><div class="poll-bar" style="width:${pct}%"></div></div>
+      <div class="poll-votes">${count} صوت</div>
+    `;
+    if (!myVote) {
+      div.onclick = () => castVote(opt, data);
+    }
+    container.appendChild(div);
+  });
+}
+
+window.addPollOption = async () => {
+  const input = document.getElementById('new-poll-option');
+  const val = input.value.trim();
+  if (!val) return;
+  const ref = doc(db, 'config', 'poll');
+  const snap = await getDoc(ref);
+  const existing = snap.exists() ? (snap.data().options || []) : [];
+  if (existing.includes(val)) { showToast('الخيار موجود مسبقاً', 'error'); return; }
+  await setDoc(ref, { options: [...existing, val] }, { merge: true });
+  input.value = '';
+  showToast('تم إضافة الخيار ✅', 'success');
+};
+
+window.resetPoll = async () => {
+  if (!confirm('هل تريد إعادة تعيين التصويت؟')) return;
+  await setDoc(doc(db, 'config', 'poll'), { options: [], votes: {}, userVotes: {}, voters: [] });
+  showToast('تم إعادة تعيين التصويت', 'info');
+};
+
+async function castVote(option, currentData) {
+  if (!currentUser || userVotedPoll) return;
+  const ref = doc(db, 'config', 'poll');
+  const votes = currentData.votes || {};
+  const userVotes = currentData.userVotes || {};
+  votes[option] = (votes[option] || 0) + 1;
+  userVotes[currentUser.uid] = option;
+  await setDoc(ref, { votes, userVotes }, { merge: true });
+  showToast('تم تسجيل صوتك ✅', 'success');
+}
+
+// ─── Proposals ───
+window.submitProposal = async () => {
+  if (!currentUser) return;
+  const title = document.getElementById('prop-title').value.trim();
+  const desc = document.getElementById('prop-desc').value.trim();
+  if (!title || !desc) { showToast('يرجى ملء جميع الحقول', 'error'); return; }
+  await addDoc(collection(db, 'proposals'), {
+    title, description: desc,
+    authorId: currentUser.uid,
+    authorName: currentUser.displayName || 'عضو',
+    status: 'pending',
+    votes: [], createdAt: serverTimestamp()
+  });
+  document.getElementById('prop-title').value = '';
+  document.getElementById('prop-desc').value = '';
+  showToast('تم إرسال اقتراحك بنجاح! سيراجعه المدير 📬', 'success');
+};
+
+function renderPublicProposals(items) {
+  const container = document.getElementById('public-proposals');
+  if (items.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="emoji">🗂️</div><p>لا توجد فعاليات مقترحة بعد</p></div>';
+    return;
+  }
+  container.innerHTML = '';
+  items.forEach(item => {
+    const voted = item.votes && currentUser && item.votes.includes(currentUser.uid);
+    const div = document.createElement('div');
+    div.className = 'proposal-item';
+    div.innerHTML = `
+      <div class="flex" style="justify-content:space-between;align-items:flex-start">
+        <div class="p-title">${item.title}</div>
+        <span class="tag tag-teal">مقبول</span>
+      </div>
+      <div class="p-desc">${item.description}</div>
+      <div class="p-author">🧑 ${item.authorName}</div>
+      <div class="proposal-vote">
+        <button class="vote-btn ${voted ? 'voted' : ''}" onclick="voteProposal('${item.id}', ${voted})">
+          ${voted ? '✓ صوّتت' : '👍 أؤيد'}
+        </button>
+        <span class="vote-count">${item.votes ? item.votes.length : 0} تأييد</span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderPendingProposals(items) {
+  const container = document.getElementById('pending-proposals');
+  if (items.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><p>لا توجد اقتراحات معلّقة</p></div>';
+    return;
+  }
+  container.innerHTML = '';
+  items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'admin-proposal-item';
+    div.innerHTML = `
+      <div class="flex" style="justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <strong>${item.title}</strong>
+        <span class="tag" style="background:rgba(251,191,36,0.15);color:#fbbf24">معلّق</span>
+      </div>
+      <div style="font-size:0.85rem;color:var(--text2);margin-bottom:6px">${item.description}</div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:10px">🧑 ${item.authorName}</div>
+      <div class="proposal-actions">
+        <button class="btn btn-sm btn-success" onclick="reviewProposal('${item.id}','accept')">✓ قبول</button>
+        <button class="btn btn-sm btn-danger" onclick="reviewProposal('${item.id}','reject')">✕ رفض</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+window.reviewProposal = async (id, action) => {
+  const ref = doc(db, 'proposals', id);
+  if (action === 'accept') {
+    await updateDoc(ref, { status: 'accepted' });
+    showToast('تم قبول الاقتراح ونشره ✅', 'success');
+  } else {
+    await deleteDoc(ref);
+    showToast('تم رفض الاقتراح وحذفه', 'info');
+  }
+};
+
+window.voteProposal = async (id, alreadyVoted) => {
+  if (!currentUser || alreadyVoted) return;
+  const ref = doc(db, 'proposals', id);
+  await updateDoc(ref, { votes: arrayUnion(currentUser.uid) });
+  showToast('تم تسجيل تأييدك 👍', 'success');
+};
+
+// ─── Toast ───
+window.showToast = (message, type = 'info') => {
+  const container = document.getElementById('toast-container');
+  const icons = { success: '✅', info: 'ℹ️', error: '⚠️' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3200);
+};
+
+// Keyboard enter support
+document.getElementById('login-password').addEventListener('keydown', e => { if(e.key === 'Enter') window.handleLogin(); });
+document.getElementById('reg-password').addEventListener('keydown', e => { if(e.key === 'Enter') window.handleRegister(); });
+</script>
+</body>
+</html>
